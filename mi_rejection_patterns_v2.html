@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Причины отказов на МИ — 10 кандидатов</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    background: #f5f4f0;
+    color: #1a1a18;
+    padding: 32px 16px;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 18px; font-weight: 500; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #73726c; margin-bottom: 24px; }
+
+  .section-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: #888780; margin: 0 0 10px; }
+  .pattern-card { background: #fff; border: 0.5px solid rgba(0,0,0,0.12); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+  .pattern-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .badge { font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+  .badge-red { background: #fcebeb; color: #a32d2d; }
+  .badge-amber { background: #faeeda; color: #854f0b; }
+  .badge-green { background: #eaf3de; color: #3b6d11; }
+  .badge-gray { background: #f1efe8; color: #5f5e5a; }
+  .badge-new { background: #e6f1fb; color: #185fa5; }
+  .pattern-title { font-weight: 500; font-size: 14px; color: #1a1a18; }
+  .count-bar-wrap { display: flex; align-items: center; gap: 8px; margin: 6px 0 8px; }
+  .count-label { font-size: 12px; color: #888780; min-width: 52px; }
+  .bar-outer { flex: 1; height: 6px; background: #e8e7e2; border-radius: 99px; overflow: hidden; }
+  .bar-inner { height: 100%; border-radius: 99px; }
+  .bar-red { background: #e24b4a; opacity: .7; }
+  .bar-amber { background: #ba7517; opacity: .7; }
+  .bar-gray { background: #888780; opacity: .6; }
+  .evidence { font-size: 12px; color: #5f5e5a; line-height: 1.5; padding-left: 14px; margin: 0; }
+  .evidence li { margin-bottom: 3px; }
+  .divider { border: none; border-top: 0.5px solid rgba(0,0,0,0.1); margin: 20px 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 540px) { .grid2 { grid-template-columns: 1fr; } }
+  .insight-box { background: #e6f1fb; border: 0.5px solid rgba(0,0,0,0.08); border-radius: 8px; padding: 12px 14px; }
+  .insight-title { font-size: 12px; font-weight: 500; color: #185fa5; margin-bottom: 6px; }
+  .insight-text { font-size: 12px; color: #444441; line-height: 1.5; }
+  .new-tag { font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 99px; background: #e6f1fb; color: #185fa5; margin-left: 4px; vertical-align: middle; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tab { font-size: 12px; padding: 5px 12px; border-radius: 99px; border: 0.5px solid rgba(0,0,0,0.2); cursor: pointer; background: transparent; color: #5f5e5a; font-family: inherit; }
+  .tab.active { background: #e8e7e2; color: #1a1a18; font-weight: 500; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .note-box { background: #f1efe8; border-radius: 8px; padding: 10px 14px; font-size: 12px; color: #5f5e5a; margin-bottom: 14px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Причины отказов на МИ</h1>
+  <p class="subtitle">Анализ по 10 кандидатам (Junior C++, Playrix)</p>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('combined', event)">Все 10 кандидатов</button>
+    <button class="tab" onclick="switchTab('new', event)">Новые паттерны</button>
+    <button class="tab" onclick="switchTab('screen', event)">Что проверять раньше</button>
+  </div>
+
+  <!-- TAB 1 -->
+  <div id="tab-combined" class="panel active">
+    <p class="section-label">Частота причин отказа / рисков — 10 МИ</p>
+
+    <div class="pattern-card">
+      <div class="pattern-head">
+        <span class="badge badge-red">критично</span>
+        <span class="pattern-title">Не играл в игру / нет продуктового интереса</span>
+      </div>
+      <div class="count-bar-wrap">
+        <span class="count-label">9 из 10</span>
+        <div class="bar-outer"><div class="bar-inner bar-red" style="width:90%"></div></div>
+      </div>
+      <ul class="evidence">
+        <li>Батч 1 (все 5) — от «открыл накануне» до «0 из 1 за продукт»</li>
+        <li>Цеханович — «в игры совсем не поиграл, предложить ничего не смог»</li>
+        <li>Кожевников — вопросы только про льготы, не про продукт</li>
+        <li>Харченко, Довнар — никто не упомянул продукт позитивно</li>
+        <li><strong>Исключение:</strong> Кашевский — отказ по другой причине (скрипты)</li>
+      </ul>
+    </div>
+
+    <div class="pattern-card">
+      <div class="pattern-head">
+        <span class="badge badge-red">критично</span>
+        <span class="pattern-title">Перекладывание ответственности / слабый оунерство</span>
+      </div>
+      <div class="count-bar-wrap">
+        <span class="count-label">8 из 10</span>
+        <div class="bar-outer"><div class="bar-inner bar-red" style="width:80%"></div></div>
+      </div>
+      <ul class="evidence">
+        <li>Довнар — «финальное решение принималось не им», «дальше решает менеджер»</li>
+        <li>Лихницкий — не берёт на себя, и менеджера не подключает вовремя</li>
+        <li>Несват — не болеет за общий результат в кейсе с коллегой</li>
+        <li>Зощук — «если встрял — возьму другие задачи»</li>
+        <li>Кожевников, Харченко — «вести работу непрозрачно, не показывать промежуточный результат»</li>
+      </ul>
+    </div>
+
+    <div class="pattern-card">
+      <div class="pattern-head">
+        <span class="badge badge-red">критично</span>
+        <span class="pattern-title">Слабое управление сроками / декомпозиция</span>
+      </div>
+      <div class="count-bar-wrap">
+        <span class="count-label">7 из 10</span>
+        <div class="bar-outer"><div class="bar-inner bar-red" style="width:70%"></div></div>
+      </div>
+      <ul class="evidence">
+        <li>Довнар — «точные сроки дать невозможно», декомпозиция не упомянута без подсказки</li>
+        <li>Харченко — «подсвечивает риски в формате 'возможно', хотя есть веские сигналы не успеть»</li>
+        <li>Лихницкий — нет контроля дедлайнов, нет деления на билды</li>
+        <li>Несват — ультимативная позиция по срокам</li>
+        <li>Зощук — «отсутствует понимание итеративной разработки»</li>
+      </ul>
+    </div>
+
+    <div class="pattern-card">
+      <div class="pattern-head">
+        <span class="badge badge-amber">существенно</span>
+        <span class="pattern-title">Завышенная самооценка / несоответствие грейду</span>
+        <span class="new-tag">усилилось</span>
+      </div>
+      <div class="count-bar-wrap">
+        <span class="count-label">5 из 10</span>
+        <div class="bar-outer"><div class="bar-inner bar-amber" style="width:50%"></div></div>
+      </div>
+      <ul class="evidence">
+        <li>Харченко — «самооценка Middle+/Senior» при реальном уровне Junior→Middle</li>
+        <li>Несват — «считает себя сеньором, даже предлагали лида»</li>
+        <li>Довнар — «между мидлом и синьором» — кажется завышенным</li>
+        <li>Харченко — «4 года на одном месте, без явных признаков роста»</li>
+      </ul>
+    </div>
+
+    <div class="pattern-card">
+      <div class="pattern-head">
+        <span class="badge badge-amber">существенно</span>
+        <span class="pattern-title">Мотивация денежная / комфорт, не рост</span>
+        <span class="new-tag">усилилось</span>
+      </div>
+      <div class="count-bar-wrap">
+        <span class="count-label">5 из 10</span>
+        <div class="bar-outer"><div class="bar-inner bar-amber" style="width:50%"></div></div>
+      </div>
+      <ul class="evidence">
+        <li>Кожевников — «много вопросов про отпуска/компенсации/выходные», нет огня в глазах</li>
+        <li>Цеханович — «инициативы за денежную мотивацию, а не чтобы решить проблему»</li>
+        <li>Лихницкий — «подозрения, что мотивация денежная и стабильность»</li>
+        <li>Довнар — «интересен опыт с движком для портфолио», а не задача</li>
+      </ul>
+    </div>
+
+    <div class="pattern-card">
+      <div class="pattern-head">
+        <span class="badge badge-amber">существенно</span>
+        <span class="pattern-title">Не учится / не развивается самостоятельно</span>
+        <span class="new-tag">новый паттерн</span>
+      </div>
+      <div class="count-bar-wrap">
+        <span class="count-label">4 из 10</span>
+        <div class="bar-outer"><div class="bar-inner bar-amber" style="width:40%"></div></div>
+      </div>
+      <ul class="evidence">
+        <li>Цеханович — «не сказал, что последнее изучил; не пользуется AI — плохой сигнал»</li>
+        <li>Кожевников — «яркой мотивации к росту не увидел»</li>
+        <li>Харченко — нет попыток выйти за пределы текущей позиции за 4 года</li>
+        <li>Довнар — «нет системного подхода к росту»</li>
+      </ul>
+    </div>
+
+    <div class="pattern-card">
+      <div class="pattern-head">
+        <span class="badge badge-gray">риск / флаг</span>
+        <span class="pattern-title">Подготовился по скриптам / нет реального опыта за словами</span>
+        <span class="new-tag">новый паттерн</span>
+      </div>
+      <div class="count-bar-wrap">
+        <span class="count-label">2 из 10</span>
+        <div class="bar-outer"><div class="bar-inner bar-gray" style="width:20%"></div></div>
+      </div>
+      <ul class="evidence">
+        <li>Кашевский — явная подготовка по скриптам, один нестандартный вопрос — «другой человек»</li>
+        <li>Цеханович — «на общие вопросы отвечал на здравом смысле, в реальной ситуации будет хуже»</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TAB 2 -->
+  <div id="tab-new" class="panel">
+    <p class="section-label">Что нового принесли фидбеки 6–10</p>
+
+    <div class="note-box">Первая пятёрка была про <strong>технические провалы и продукт</strong>. Вторая пятёрка добавляет другой слой: кандидаты технически вменяемее, но проваливаются на <strong>мотивации, самостоятельности и росте</strong>. Это сложнее проверить на скрининге — но возможно.</div>
+
+    <div class="pattern-card">
+      <div class="pattern-head">
+        <span class="badge badge-new">новый</span>
+        <span class="pattern-title">Не использует AI / не следит за трендами</span>
+      </div>
+      <ul class="evidence">
+        <li>Цеханович — прямо упомянут как красный флаг: «не пользуется AI — совсем странно в наше время»</li>
+        <li>Сигнал об общем уровне саморазвития, а не только про инструмент</li>
+      </ul>
+    </div>
+
+    <div class="pattern-card">
+      <div class="pattern-head">
+        <span class="badge badge-new">новый</span>
+        <span class="pattern-title">«Комфортная» мотивация вместо профессиональной</span>
+      </div>
+      <ul class="evidence">
+        <li>Кожевников — вопросы про выходные/отпуска/компенсации как основная повестка</li>
+        <li>«Ищет где будет комфортно» — не ловится техническими вопросами</li>
+      </ul>
+    </div>
+
+    <div class="pattern-card">
+      <div class="pattern-head">
+        <span class="badge badge-new">новый</span>
+        <span class="pattern-title">Заученные ответы / подготовка по утечкам скрипта</span>
+      </div>
+      <ul class="evidence">
+        <li>Кашевский — кейс с «нестандартным вопросом» выявил подготовку мгновенно</li>
+        <li>Практический вывод: нужен хотя бы 1 вопрос вне стандартного набора на каждом МИ</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TAB 3 -->
+  <div id="tab-screen" class="panel">
+    <p class="section-label">Что и где проверять — карта фильтров</p>
+    <div class="grid2">
+      <div class="insight-box">
+        <div class="insight-title">Видеоанкета — продукт</div>
+        <div class="insight-text">«Покажи скрин прогресса в [игре]. Что последнее тебя удивило или бесило?» — закрывает 9/10 кейсов. Без живого примера — стоп.</div>
+      </div>
+      <div class="insight-box">
+        <div class="insight-title">Видеоанкета — саморазвитие</div>
+        <div class="insight-text">«Что изучил за последние 3 месяца НЕ по работе?» + «Какими AI-инструментами пользуешься в разработке?» — выявляет пассивный рост.</div>
+      </div>
+      <div class="insight-box">
+        <div class="insight-title">Скрининг — мотивация</div>
+        <div class="insight-text">«Почему именно Playrix, а не другой топ-1 gamedev?» + смотреть на что тратит вопросы в диалоге — про продукт или про льготы.</div>
+      </div>
+      <div class="insight-box">
+        <div class="insight-title">Скрининг — оунерство</div>
+        <div class="insight-text">«Расскажи кейс, когда задача пошла не так. Что конкретно ТЫ решил, без лида?» — пассивные кандидаты не называют конкретных действий.</div>
+      </div>
+      <div class="insight-box">
+        <div class="insight-title">МИ — антискрипт</div>
+        <div class="insight-text">Минимум 1 вопрос вне стандартного набора. Пауза в ответе = хороший знак. Мгновенный ответ на нестандартный вопрос = флаг заучки.</div>
+      </div>
+      <div class="insight-box">
+        <div class="insight-title">МИ — самооценка</div>
+        <div class="insight-text">«Что тебе нужно прокачать, чтобы стать [следующий грейд]?» — завышенная самооценка видна когда кандидат не называет конкретные пробелы.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function switchTab(name, e) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  e.target.classList.add('active');
+}
+</script>
+</body>
+</html>

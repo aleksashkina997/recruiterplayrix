@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Причины отказов на ТИ — ~25 кандидатов</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    background: #f5f4f0;
+    color: #1a1a18;
+    padding: 32px 16px;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 18px; font-weight: 500; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #73726c; margin-bottom: 24px; }
+
+  .section-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: #888780; margin: 0 0 10px; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 18px; flex-wrap: wrap; }
+  .tab { font-size: 12px; padding: 5px 12px; border-radius: 99px; border: 0.5px solid rgba(0,0,0,0.2); cursor: pointer; background: transparent; color: #5f5e5a; font-family: inherit; }
+  .tab.active { background: #e8e7e2; color: #1a1a18; font-weight: 500; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .pcard { background: #fff; border: 0.5px solid rgba(0,0,0,0.12); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+  .phead { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .badge { font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+  .b-red { background: #fcebeb; color: #a32d2d; }
+  .b-amber { background: #faeeda; color: #854f0b; }
+  .b-gray { background: #f1efe8; color: #5f5e5a; }
+  .b-info { background: #e6f1fb; color: #185fa5; }
+  .ptitle { font-weight: 500; font-size: 14px; color: #1a1a18; }
+
+  .bar-row { display: flex; align-items: center; gap: 8px; margin: 5px 0 8px; }
+  .bar-lbl { font-size: 12px; color: #888780; min-width: 54px; }
+  .bar-out { flex: 1; height: 6px; background: #e8e7e2; border-radius: 99px; overflow: hidden; }
+  .bar-in { height: 100%; border-radius: 99px; }
+  .br { background: #e24b4a; opacity: .7; }
+  .ba { background: #ba7517; opacity: .7; }
+  .bg { background: #888780; opacity: .6; }
+
+  .ev { font-size: 12px; color: #5f5e5a; line-height: 1.6; padding-left: 14px; margin: 0; }
+  .ev li { margin-bottom: 3px; }
+
+  .divider { border: none; border-top: 0.5px solid rgba(0,0,0,0.1); margin: 18px 0; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 520px) { .grid2 { grid-template-columns: 1fr; } }
+
+  .ibox { background: #e6f1fb; border: 0.5px solid rgba(0,0,0,0.08); border-radius: 8px; padding: 12px 14px; }
+  .ititle { font-size: 12px; font-weight: 500; color: #185fa5; margin-bottom: 5px; }
+  .itext { font-size: 12px; color: #444441; line-height: 1.5; }
+
+  .note { background: #f1efe8; border-radius: 8px; padding: 10px 14px; font-size: 12px; color: #5f5e5a; margin-bottom: 14px; line-height: 1.5; }
+
+  .compare-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  @media (max-width: 520px) { .compare-row { grid-template-columns: 1fr; } }
+  .ccard { background: #fff; border: 0.5px solid rgba(0,0,0,0.12); border-radius: 12px; padding: 12px 14px; }
+  .ccard-title { font-size: 12px; font-weight: 500; margin-bottom: 8px; color: #1a1a18; }
+  .ctag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 99px; margin: 2px 2px 2px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Причины отказов на ТИ</h1>
+  <p class="subtitle">Анализ по ~25 кандидатам (C++ / Junior–Middle, Playrix)</p>
+
+  <div class="tabs">
+    <button class="tab active" onclick="sw('patterns', event)">Паттерны отказов</button>
+    <button class="tab" onclick="sw('compare', event)">ТИ vs МИ</button>
+    <button class="tab" onclick="sw('screen', event)">Фильтры до ТИ</button>
+  </div>
+
+  <!-- TAB 1: PATTERNS -->
+  <div id="tab-patterns" class="panel active">
+    <p class="section-label">Топ причин отказа — ~25 ТИ</p>
+
+    <div class="pcard">
+      <div class="phead"><span class="badge b-red">критично</span><span class="ptitle">C++ знания нулевые или чисто теоретические</span></div>
+      <div class="bar-row"><span class="bar-lbl">22 из 25</span><div class="bar-out"><div class="bar-in br" style="width:88%"></div></div></div>
+      <ul class="ev">
+        <li>Бутенко, Боркин, Вайциахович, Маркелов — «C++ только теория / только университет»</li>
+        <li>Блинков, Молотовец, Сотников — основной язык C#, C++ не трогали</li>
+        <li>Дулов, Кузиванов, Панько — знают термины, но на любом уточняющем вопросе сыпятся</li>
+        <li>Назаров — <em>senior</em> с плохим C++: не знает dynamic_cast, make_shared, deadlock</li>
+        <li>Паттерн: большинство приходят с Unity/C#-бэкграундом и декларируют готовность учить C++</li>
+      </ul>
+    </div>
+
+    <div class="pcard">
+      <div class="phead"><span class="badge b-red">критично</span><span class="ptitle">Задача «закрашивание замкнутого контура» — не решена</span></div>
+      <div class="bar-row"><span class="bar-lbl">18 из 25</span><div class="bar-out"><div class="bar-in br" style="width:72%"></div></div></div>
+      <ul class="ev">
+        <li>Бартош, Блинков, Иосипов, Иофинов, Кошевский, Кузиванов, Литвинова, Молотовец, Панько, Сотников — не решили совсем или только с огромными подсказками</li>
+        <li>Характерная ошибка — предложить рекурсию, не объяснив условие остановки; или BFS без понимания переполнения стека</li>
+        <li>Бартышев, Козловский, Князев — предложили направление, но «не дошли»</li>
+        <li>Редкие прошедшие (Кузнецов — DFS, Гарипов — быстро и правильно) — исключение</li>
+      </ul>
+    </div>
+
+    <div class="pcard">
+      <div class="phead"><span class="badge b-red">критично</span><span class="ptitle">Слабая база структур данных и алгоритмов</span></div>
+      <div class="bar-row"><span class="bar-lbl">20 из 25</span><div class="bar-out"><div class="bar-in br" style="width:80%"></div></div></div>
+      <ul class="ev">
+        <li>Хеш-таблицы: большинство знают «ключ-значение», но не знают коллизии, бакеты, сложность при деградации</li>
+        <li>Деревья: красно-чёрные деревья — почти никто; разницу map / unordered_map по O() объясняют единицы</li>
+        <li>Сортировки: Кошевский — «O(n) у пузырьковой»; Бутенко — путает сортировку с бинарным поиском</li>
+        <li>Float: большинство знают «есть неточность», но про epsilon, ULP, денормализованные числа — нет</li>
+      </ul>
+    </div>
+
+    <div class="pcard">
+      <div class="phead"><span class="badge b-red">критично</span><span class="ptitle">Нет коммерческого геймдев-опыта / только Unity соло</span></div>
+      <div class="bar-row"><span class="bar-lbl">14 из 25</span><div class="bar-out"><div class="bar-in br" style="width:56%"></div></div></div>
+      <ul class="ev">
+        <li>Боркин — «работал только как соло-разработчик, опыта в команде нет»</li>
+        <li>Бутенко — «нет коммерческого геймдев-опыта, игры не опубликованы»</li>
+        <li>Петрив — «практического опыта никакого нет»</li>
+        <li>Панько — «разрабатывал игры как хобби»</li>
+        <li>Кузиванов — опыт есть, но ограничен UE на тренажёрах без командных процессов</li>
+      </ul>
+    </div>
+
+    <div class="pcard">
+      <div class="phead"><span class="badge b-amber">существенно</span><span class="ptitle">AI используют по минимуму / отвергают как инструмент</span></div>
+      <div class="bar-row"><span class="bar-lbl">15 из 25</span><div class="bar-out"><div class="bar-in ba" style="width:60%"></div></div></div>
+      <ul class="ev">
+        <li>Бартышев — «использует по минимуму, считает что AI пишет плохой код»</li>
+        <li>Назаров — «для C++ не подходит, попытки были неудачными»</li>
+        <li>Иофинов — «AI пессимист», пробовал Cursor — не понравился</li>
+        <li>Кузиванов — «не доверяет AI, бесконечный цикл исправления ошибок»</li>
+        <li>Молотовец — «пользуется только бесплатными, Cursor не использовал»</li>
+        <li>Сотников — «только для debug-логов»; Панько — «переписывает весь AI-код вручную»</li>
+      </ul>
+    </div>
+
+    <div class="pcard">
+      <div class="phead"><span class="badge b-amber">существенно</span><span class="ptitle">Умные указатели — поверхностно или нет</span></div>
+      <div class="bar-row"><span class="bar-lbl">14 из 25</span><div class="bar-out"><div class="bar-in ba" style="width:56%"></div></div></div>
+      <ul class="ev">
+        <li>Бартош — «умные указатели не знает»</li>
+        <li>Вайциахович — «немного рассказал, вывести на применение не смог»</li>
+        <li>Дулов — «умные указатели не знает»</li>
+        <li>Сотников — «про умные указатели не слышал»</li>
+        <li>Типичный уровень: знают unique/shared/weak названия, но не знают циклические ссылки, зомби-объекты, проблему захвата this в лямбде</li>
+      </ul>
+    </div>
+
+    <div class="pcard">
+      <div class="phead"><span class="badge b-amber">существенно</span><span class="ptitle">Лямбды — не знают capture list и edge cases</span></div>
+      <div class="bar-row"><span class="bar-lbl">14 из 25</span><div class="bar-out"><div class="bar-in ba" style="width:56%"></div></div></div>
+      <ul class="ev">
+        <li>Бартош, Вайциахович, Козловский — знают синтаксис, не знают захваты</li>
+        <li>Иосипов — «не знает как работают захваты»</li>
+        <li>Кузнецов — «mutable только для лямбд назвал»; Курсенко — «слабое знание capture-list»</li>
+        <li>Никто не назвал самостоятельно: [&] vs [=], захват this, висячие ссылки</li>
+      </ul>
+    </div>
+
+    <div class="pcard">
+      <div class="phead"><span class="badge b-amber">существенно</span><span class="ptitle">Завышенная самооценка при слабом уровне</span></div>
+      <div class="bar-row"><span class="bar-lbl">8 из 25</span><div class="bar-out"><div class="bar-in ba" style="width:32%"></div></div></div>
+      <ul class="ev">
+        <li>Иосипов — «в конце сам выдал фидбек: ожидал вопросов посложнее»</li>
+        <li>Иофинов — «самооценка Middle/Middle Plus», реальный уровень Junior</li>
+        <li>Васильев — «ну это же база, это очень просто» — при этом объяснить не смог</li>
+        <li>Назаров — считает себя Senior, провалил базовые вопросы по C++</li>
+        <li>Кузнецов — «если я, очевидно, пройду?»</li>
+      </ul>
+    </div>
+
+    <div class="pcard">
+      <div class="phead"><span class="badge b-gray">флаг</span><span class="ptitle">Вопросы на интервью — про условия, не про продукт/задачи</span></div>
+      <div class="bar-row"><span class="bar-lbl">5 из 25</span><div class="bar-out"><div class="bar-in bg" style="width:20%"></div></div></div>
+      <ul class="ev">
+        <li>Вайциахович — «все вопросы про work-life balance, переработки, кто будет помогать»</li>
+        <li>Кузиванов — «переживает за большой объём верстки, считает это скучным»</li>
+        <li>Козловский — «уточнял есть ли рост в движковую команду» (хочет другую роль)</li>
+        <li>Паттерн совпадает с МИ: кандидаты с комфортной мотивацией хорошо видны по вопросам</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TAB 2: COMPARE -->
+  <div id="tab-compare" class="panel">
+    <p class="section-label">Что отличает ТИ-отказы от МИ-отказов</p>
+    <div class="note">МИ и ТИ отсеивают <strong>разных</strong> кандидатов. МИ — про поведение и мотивацию. ТИ — про технический фундамент. Пересечение есть, но слабое.</div>
+
+    <div class="compare-row">
+      <div class="ccard">
+        <div class="ccard-title">Есть в МИ, нет в ТИ</div>
+        <span class="ctag b-red">Продукт не знает</span>
+        <span class="ctag b-red">Перекладывает ответственность</span>
+        <span class="ctag b-amber">Декомпозиция сроков</span>
+        <span class="ctag b-amber">Командность</span>
+      </div>
+      <div class="ccard">
+        <div class="ccard-title">Есть в ТИ, нет в МИ</div>
+        <span class="ctag b-red">C++ = 0</span>
+        <span class="ctag b-red">Алгоритмы / структуры данных</span>
+        <span class="ctag b-amber">Умные указатели</span>
+        <span class="ctag b-amber">Лямбды / capture list</span>
+      </div>
+    </div>
+    <div class="compare-row">
+      <div class="ccard">
+        <div class="ccard-title">Пересечение (оба этапа)</div>
+        <span class="ctag b-amber">AI не используют / отвергают</span>
+        <span class="ctag b-amber">Завышенная самооценка</span>
+        <span class="ctag b-amber">Мотивация-комфорт (вопросы про условия)</span>
+        <span class="ctag b-gray">Unity/C# бэкграунд без C++</span>
+      </div>
+      <div class="ccard">
+        <div class="ccard-title">Вывод по стратегии фильтров</div>
+        <div style="font-size:12px;color:#5f5e5a;line-height:1.5;margin-top:4px">МИ и ТИ не заменяют друг друга. Но часть паттернов пересекается — их можно поймать <strong>до обоих этапов</strong> на скрининге / видеоанкете.</div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="phead"><span class="badge b-info">только ТИ</span><span class="ptitle">Unity/C# → C++ декларация без реальных знаний</span></div>
+      <ul class="ev">
+        <li>Это крупнейший паттерн ТИ, которого нет в МИ вообще</li>
+        <li>~60% кандидатов приходят с Unity/C# и говорят «готов учить C++»</li>
+        <li>На ТИ выясняется: знают только sizeof, new/delete, иногда умные указатели по названию</li>
+        <li>Поддаётся фильтрации на скрининге — задать 2-3 точечных вопроса по C++</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TAB 3: SCREENING -->
+  <div id="tab-screen" class="panel">
+    <p class="section-label">Что проверять до ТИ — карта фильтров</p>
+    <div class="grid2">
+      <div class="ibox">
+        <div class="ititle">Скрининг — C++ реальный vs декларативный</div>
+        <div class="itext">«Напиши разницу между unique_ptr и shared_ptr одним предложением» или «Что происходит при push_back если capacity исчерпана?» — 2-3 текстовых вопроса в форме. Кто не знает — отсеивается без ТИ.</div>
+      </div>
+      <div class="ibox">
+        <div class="ititle">Скрининг — алгоритмический минимум</div>
+        <div class="itext">«Какова сложность поиска в unordered_map и в map — и почему?» + «Назови два способа разрешения коллизий в хеш-таблице». Путаница на этом уровне = провал ТИ гарантирован.</div>
+      </div>
+      <div class="ibox">
+        <div class="ititle">Видеоанкета — AI в работе</div>
+        <div class="itext">«Какой AI-инструмент ты используешь в разработке прямо сейчас? Приведи конкретный пример за последний месяц». AI-пессимисты и «не использую» — красный флаг, совпадает с ТИ и МИ.</div>
+      </div>
+      <div class="ibox">
+        <div class="ititle">Видеоанкета — коммерческий опыт</div>
+        <div class="itext">«Назови последний проект в команде от 3+ человек. Кто ставил задачи, как принимал QA?» — отсеивает соло-Unity-разработчиков и стажёров без командного пайплайна.</div>
+      </div>
+      <div class="ibox">
+        <div class="ititle">Скрининг — мотивация через вопросы</div>
+        <div class="itext">Смотреть на ЧТО кандидат спрашивает на созвоне: про технологии/продукт = хороший знак; про переработки/кто будет помогать/WLB как первые вопросы = флаг комфортной мотивации.</div>
+      </div>
+      <div class="ibox">
+        <div class="ititle">Тестовое задание (опция)</div>
+        <div class="itext">Маленький C++ задача на 30-40 мин: реализовать BFS на псевдо-сетке или написать простой пул объектов. Отсеивает «знаю C++ в теории». Работает лучше любого скринингового вопроса.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <p class="section-label">Эффект от ранней фильтрации</p>
+    <div class="note">По данным выборки: <strong>задача на закрашивание</strong> (BFS/DFS) не решена у ~72% кандидатов. <strong>C++ на уровне деклараций</strong> — у ~88%. Если добавить 2-3 вопроса на скрининге, можно отсеять до ТИ ориентировочно 60-70% текущего потока. Остаток — кандидаты минимум с честным C++ фундаментом.</div>
+  </div>
+
+</div>
+
+<script>
+function sw(name, e) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  e.target.classList.add('active');
+}
+</script>
+</body>
+</html>
